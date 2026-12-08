@@ -55,12 +55,11 @@ public final class ConsultationsPanel extends ScreenPanel {
     history
         .table()
         .getSelectionModel()
-        .addListSelectionListener(
-            event -> {
-              if (!event.getValueIsAdjusting()) {
-                showLines();
-              }
-            });
+        .addListSelectionListener(event -> {
+          if (!event.getValueIsAdjusting()) {
+            showLines();
+          }
+        });
   }
 
   @Override

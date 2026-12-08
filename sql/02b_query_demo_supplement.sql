@@ -8,12 +8,13 @@ USE uhs_db;
 START TRANSACTION;
 
 -- Q12: one genuinely zero-stock synthetic medicine.
-INSERT INTO Medicine (
-    medicine_id,
-    medicine_name,
-    stock_quantity,
-    unit_price
-)
+INSERT INTO
+    Medicine (
+        medicine_id,
+        medicine_name,
+        stock_quantity,
+        unit_price
+    )
 SELECT
     800001 AS medicine_id,
     'Oral rehydration salts sachet' AS medicine_name,
@@ -25,13 +26,14 @@ WHERE NOT EXISTS (
 );
 
 -- Q2: scheduled blocks 08:00.
-INSERT INTO Appointment (
-    appointment_id,
-    patient_id,
-    med_staff_id,
-    appointment_time,
-    status
-)
+INSERT INTO
+    Appointment (
+        appointment_id,
+        patient_id,
+        med_staff_id,
+        appointment_time,
+        status
+    )
 SELECT
     800001 AS appointment_id,
     16 AS patient_id,
@@ -44,13 +46,14 @@ WHERE NOT EXISTS (
 );
 
 -- Q2: completed blocks 08:30.
-INSERT INTO Appointment (
-    appointment_id,
-    patient_id,
-    med_staff_id,
-    appointment_time,
-    status
-)
+INSERT INTO
+    Appointment (
+        appointment_id,
+        patient_id,
+        med_staff_id,
+        appointment_time,
+        status
+    )
 SELECT
     800002 AS appointment_id,
     17 AS patient_id,
@@ -63,13 +66,14 @@ WHERE NOT EXISTS (
 );
 
 -- Q2: cancelled leaves 09:00 free.
-INSERT INTO Appointment (
-    appointment_id,
-    patient_id,
-    med_staff_id,
-    appointment_time,
-    status
-)
+INSERT INTO
+    Appointment (
+        appointment_id,
+        patient_id,
+        med_staff_id,
+        appointment_time,
+        status
+    )
 SELECT
     800003 AS appointment_id,
     18 AS patient_id,
@@ -82,13 +86,14 @@ WHERE NOT EXISTS (
 );
 
 -- Q2: no-show leaves 09:30 free.
-INSERT INTO Appointment (
-    appointment_id,
-    patient_id,
-    med_staff_id,
-    appointment_time,
-    status
-)
+INSERT INTO
+    Appointment (
+        appointment_id,
+        patient_id,
+        med_staff_id,
+        appointment_time,
+        status
+    )
 SELECT
     800004 AS appointment_id,
     19 AS patient_id,
@@ -101,16 +106,17 @@ WHERE NOT EXISTS (
 );
 
 -- Q1/Q3: walk-in without prescription and a repeated diagnosis.
-INSERT INTO Consultation (
-    consultation_id,
-    patient_id,
-    med_staff_id,
-    appointment_id,
-    consultation_date,
-    symptoms,
-    diagnosis,
-    notes
-)
+INSERT INTO
+    Consultation (
+        consultation_id,
+        patient_id,
+        med_staff_id,
+        appointment_id,
+        consultation_date,
+        symptoms,
+        diagnosis,
+        notes
+    )
 SELECT
     800101 AS consultation_id,
     17 AS patient_id,
@@ -126,16 +132,17 @@ WHERE NOT EXISTS (
 );
 
 -- Q3: common cold now has three visits.
-INSERT INTO Consultation (
-    consultation_id,
-    patient_id,
-    med_staff_id,
-    appointment_id,
-    consultation_date,
-    symptoms,
-    diagnosis,
-    notes
-)
+INSERT INTO
+    Consultation (
+        consultation_id,
+        patient_id,
+        med_staff_id,
+        appointment_id,
+        consultation_date,
+        symptoms,
+        diagnosis,
+        notes
+    )
 SELECT
     800102 AS consultation_id,
     18 AS patient_id,
@@ -151,16 +158,17 @@ WHERE NOT EXISTS (
 );
 
 -- Q5: separate patient for a same-building report.
-INSERT INTO Consultation (
-    consultation_id,
-    patient_id,
-    med_staff_id,
-    appointment_id,
-    consultation_date,
-    symptoms,
-    diagnosis,
-    notes
-)
+INSERT INTO
+    Consultation (
+        consultation_id,
+        patient_id,
+        med_staff_id,
+        appointment_id,
+        consultation_date,
+        symptoms,
+        diagnosis,
+        notes
+    )
 SELECT
     800103 AS consultation_id,
     19 AS patient_id,
@@ -176,16 +184,17 @@ WHERE NOT EXISTS (
 );
 
 -- Q5: a second separate patient exactly fourteen days later.
-INSERT INTO Consultation (
-    consultation_id,
-    patient_id,
-    med_staff_id,
-    appointment_id,
-    consultation_date,
-    symptoms,
-    diagnosis,
-    notes
-)
+INSERT INTO
+    Consultation (
+        consultation_id,
+        patient_id,
+        med_staff_id,
+        appointment_id,
+        consultation_date,
+        symptoms,
+        diagnosis,
+        notes
+    )
 SELECT
     800104 AS consultation_id,
     20 AS patient_id,
@@ -201,13 +210,14 @@ WHERE NOT EXISTS (
 );
 
 -- Q10: patient 16 has vaccination but no consultation.
-INSERT INTO VaccinationRecord (
-    record_id,
-    patient_id,
-    course_id,
-    dose_number,
-    date_given
-)
+INSERT INTO
+    VaccinationRecord (
+        record_id,
+        patient_id,
+        course_id,
+        dose_number,
+        date_given
+    )
 SELECT
     800001 AS record_id,
     16 AS patient_id,
@@ -220,13 +230,14 @@ WHERE NOT EXISTS (
 );
 
 -- Q5: report linked to consultation 800103.
-INSERT INTO NotifiableCase (
-    case_id,
-    consultation_id,
-    disease_name,
-    date_reported,
-    building_id
-)
+INSERT INTO
+    NotifiableCase (
+        case_id,
+        consultation_id,
+        disease_name,
+        date_reported,
+        building_id
+    )
 SELECT
     800001 AS case_id,
     800103 AS consultation_id,
@@ -239,13 +250,14 @@ WHERE NOT EXISTS (
 );
 
 -- Q5: fourteen-day boundary with case 800001.
-INSERT INTO NotifiableCase (
-    case_id,
-    consultation_id,
-    disease_name,
-    date_reported,
-    building_id
-)
+INSERT INTO
+    NotifiableCase (
+        case_id,
+        consultation_id,
+        disease_name,
+        date_reported,
+        building_id
+    )
 SELECT
     800002 AS case_id,
     800104 AS consultation_id,

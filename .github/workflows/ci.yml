@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - run: python3 -m pip install --break-system-packages sqlfluff
+      - run: python3 -m pip install --break-system-packages "sqlfluff==4.6.0"
       - run: sqlfluff lint sql/
 
   guards:

@@ -21,10 +21,9 @@ public class App {
       return;
     }
     String info = AppShell.describeConnection(settings);
-    SwingUtilities.invokeLater(
-        () -> {
-          UiTheme.install();
-          new AppShell(info).setVisible(true);
-        });
+    SwingUtilities.invokeLater(() -> {
+      UiTheme.install();
+      new AppShell(info).setVisible(true);
+    });
   }
 }

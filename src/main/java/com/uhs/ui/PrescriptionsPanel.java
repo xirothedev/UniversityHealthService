@@ -32,12 +32,11 @@ public final class PrescriptionsPanel extends ScreenPanel {
     masters
         .table()
         .getSelectionModel()
-        .addListSelectionListener(
-            event -> {
-              if (!event.getValueIsAdjusting()) {
-                showLines();
-              }
-            });
+        .addListSelectionListener(event -> {
+          if (!event.getValueIsAdjusting()) {
+            showLines();
+          }
+        });
   }
 
   @Override
